@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đáp Án – Tiếng Anh 12 HK2</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1f2937;
+    --border: #30363d;
+    --accent: #f0a500;
+    --accent2: #3b82f6;
+    --green: #22c55e;
+    --red: #ef4444;
+    --text: #e6edf3;
+    --muted: #7d8590;
+    --tag-bg: rgba(240,165,0,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 0 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: var(--tag-bg);
+    color: var(--accent);
+    border: 1px solid rgba(240,165,0,0.3);
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.15;
+    margin-top: 6px;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+    margin-top: 4px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+  }
+
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 12px 18px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* MAIN */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeUp 0.3s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .q-card:hover { border-color: rgba(240,165,0,0.4); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    min-width: 28px;
+    height: 28px;
+    background: var(--surface2);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .q-content { flex: 1; }
+
+  .q-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .q-blank {
+    display: inline-block;
+    min-width: 70px;
+    border-bottom: 2px dashed var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 0 4px;
+    vertical-align: middle;
+  }
+
+  .options-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .opt {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--bg);
+  }
+
+  .opt.correct {
+    background: rgba(34,197,94,0.1);
+    border-color: rgba(34,197,94,0.5);
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  .opt.label-correct::before {
+    content: '✓ ';
+  }
+
+  .q-toggle {
+    font-size: 16px;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: transform 0.25s;
+    margin-top: 4px;
+  }
+
+  .q-card.open .q-toggle { transform: rotate(180deg); }
+
+  .q-body {
+    display: none;
+    padding: 0 18px 16px 60px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    animation: fadeUp 0.2s ease;
+  }
+
+  .q-card.open .q-body { display: block; }
+
+  .answer-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .answer-pill {
+    display: inline-block;
+    background: rgba(34,197,94,0.15);
+    color: var(--green);
+    border: 1px solid rgba(34,197,94,0.4);
+    border-radius: 8px;
+    padding: 4px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .translation {
+    font-size: 13px;
+    color: #a8b3c1;
+    font-style: italic;
+    line-height: 1.6;
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--accent2);
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 8px;
+  }
+
+  .explanation {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+  }
+
+  .explanation strong { color: var(--accent); font-family: 'DM Mono', monospace; font-size: 12px; }
+
+  /* GRAMMAR THEORY BOX */
+  .theory-box {
+    background: linear-gradient(135deg, rgba(59,130,246,0.08) 0%, rgba(240,165,0,0.06) 100%);
+    border: 1px solid rgba(59,130,246,0.25);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .theory-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  .formula-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 560px) { .formula-grid { grid-template-columns: 1fr; } }
+
+  .formula-item {
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .formula-item .label {
+    font-size: 10px;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.4s;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 16px 11px 40px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap input::placeholder { color: var(--muted); }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .q-body { padding-left: 18px; }
+    .formula-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <span class="badge">Tân Phong High School · HK2 · 2025–2026</span>
+        <h1>Đáp Án <span>Tiếng Anh 12</span></h1>
+        <p class="subtitle">Đề cương ôn tập KTCK II · Giải thích chi tiết từng câu</p>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="unit3">Unit 3 · Green Living</button>
+      <button class="tab-btn" data-tab="unit6">Unit 6 · AI</button>
+      <button class="tab-btn" data-tab="unit10">Unit 10 · Lifelong</button>
+      <button class="tab-btn" data-tab="causative">Causative</button>
+      <button class="tab-btn" data-tab="reported">Reported Speech</button>
+      <button class="tab-btn" data-tab="phrasal3">3-Word Phrasal</button>
+      <button class="tab-btn" data-tab="phrasal2">Phrasal Verbs</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ==================== UNIT 3 ==================== -->
+<div class="section active" id="unit3">
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num">15</div><div class="stat-label">Câu hỏi</div></div>
+    <div class="stat-card"><div class="stat-num">🌱</div><div class="stat-label">Green Living</div></div>
+    <div class="stat-card"><div class="stat-num">Vocab</div><div class="stat-label">Chủ đề</div></div>
+  </div>
+  <div class="section-title">Unit 3 — Green Living · Vocabulary</div>
+  <div id="unit3-list"></div>
+</div>
+
+<!-- ==================== UNIT 6 ==================== -->
+<div class="section" id="unit6">
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num">15</div><div class="stat-label">Câu hỏi</div></div>
+    <div class="stat-card"><div class="stat-num">🤖</div><div class="stat-label">Artificial Intelligence</div></div>
+    <div class="stat-card"><div class="stat-num">Vocab</div><div class="stat-label">Chủ đề</div></div>
+  </div>
+  <div class="section-title">Unit 6 — Artificial Intelligence · Vocabulary</div>
+  <div id="unit6-list"></div>
+</div>
+
+<!-- ==================== UNIT 10 ==================== -->
+<div class="section" id="unit10">
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num">15</div><div class="stat-label">Câu hỏi</div></div>
+    <div class="stat-card"><div class="stat-num">📚</div><div class="stat-label">Lifelong Learning</div></div>
+    <div class="stat-card"><div class="stat-num">Vocab</div><div class="stat-label">Chủ đề</div></div>
+  </div>
+  <div class="section-title">Unit 10 — Lifelong Learning · Vocabulary</div>
+  <div id="unit10-list"></div>
+</div>
+
+<!-- ==================== CAUSATIVE ==================== -->
+<div class="section" id="causative">
+  <div class="theory-box">
+    <h3>Lý thuyết — Active & Passive Causative</h3>
+    <div class="formula-grid">
+      <div class="formula-item">
+        <div class="label">Active — have</div>
+        S + HAVE/HAS/HAD + O người + V<sub>bare</sub>
+      </div>
+      <div class="formula-item">
+        <div class="label">Active — get</div>
+        S + GET/GOT + O người + to V
+      </div>
+      <div class="formula-item">
+        <div class="label">Passive — have</div>
+        S + HAVE/HAS/HAD + O vật + V3/ed
+      </div>
+      <div class="formula-item">
+        <div class="label">Passive — get</div>
+        S + GET/GOT + O vật + V3/ed
+      </div>
+    </div>
+  </div>
+  <div class="section-title">Active & Passive Causatives · Exercises</div>
+  <div id="causative-list"></div>
+</div>
+
+<!-- ==================== REPORTED SPEECH ==================== -->
+<div class="section" id="reported">
+  <div class="theory-box">
+    <h3>Lý thuyết — Reporting Speech</h3>
+    <div class="formula-grid">
+      <div class="formula-item">
+        <div class="label">Công thức chung</div>
+        S + Reporting verb + O + (not) + to V
+      </div>
+      <div class="formula-item">
+        <div class="label">Các động từ thường gặp</div>
+        tell, ask, advise, warn, order, remind, offer, promise, encourage
+      </div>
+    </div>
+  </div>
+  <div class="section-title">Reporting Speech · Exercises</div>
+  <div id="reported-list"></div>
+</div>
+
+<!-- ==================== 3-WORD PHRASAL ==================== -->
+<div class="section" id="phrasal3">
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num">15</div><div class="stat-label">Câu hỏi</div></div>
+    <div class="stat-card"><div class="stat-num">3W</div><div class="stat-label">Three-word</div></div>
+  </div>
+  <div class="section-title">Three-Word Phrasal Verbs · Exercises</div>
+  <div id="phrasal3-list"></div>
+</div>
+
+<!-- ==================== PHRASAL VERBS ==================== -->
+<div class="section" id="phrasal2">
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num">15</div><div class="stat-label">Câu hỏi</div></div>
+    <div class="stat-card"><div class="stat-num">PV</div><div class="stat-label">Phrasal Verbs</div></div>
+  </div>
+  <div class="section-title">Phrasal Verbs (Verbs with Prepositions) · Exercises</div>
+  <div id="phrasal2-list"></div>
+</div>
+
+</main>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+
+const DATA = {
+
+unit3: [
+  { q: "Many companies are striving to reduce their _____ by using renewable energy and sustainable materials.", opts:["A. waste","B. landfill","C. carbon footprint","D. fruit peel"], ans:"C", vi:"Nhiều công ty đang cố gắng giảm <em>dấu chân carbon</em> bằng cách sử dụng năng lượng tái tạo và vật liệu bền vững.", ex:"<strong>Carbon footprint</strong> (dấu chân carbon) = lượng khí CO₂ thải ra từ hoạt động của một cá nhân hoặc tổ chức. Đây là từ phù hợp nhất với ngữ cảnh \"năng lượng tái tạo\" và \"vật liệu bền vững\"." },
+  { q: "Before recycling a plastic bottle, make sure to _____ it to remove any leftover liquid.", opts:["A. pile","B. rinse out","C. compost","D. contaminate"], ans:"B", vi:"Trước khi tái chế chai nhựa, hãy đảm bảo <em>tráng sạch</em> để loại bỏ chất lỏng còn sót.", ex:"<strong>Rinse out</strong> = tráng sạch bên trong một vật. Đây là bước chuẩn bị quan trọng trước khi tái chế. Các lựa chọn khác không phù hợp: compost (ủ phân), contaminate (làm ô nhiễm)." },
+  { q: "Unlike _____ products that contribute to environmental pollution, eco-friendly alternatives can be used multiple times.", opts:["A. single-use","B. reusable","C. decomposed","D. contaminated"], ans:"A", vi:"Không giống như các sản phẩm <em>dùng một lần</em> gây ô nhiễm môi trường, các sản phẩm thân thiện với môi trường có thể dùng nhiều lần.", ex:"<strong>Single-use</strong> (dùng một lần) đối lập với \"eco-friendly alternatives can be used multiple times\". Reusable thực ra nghĩa tương đồng với eco-friendly nên loại." },
+  { q: "If organic waste is properly managed, it can be turned into _____, which is beneficial for soil health.", opts:["A. cardboard","B. compost","C. container","D. packaging"], ans:"B", vi:"Nếu rác thải hữu cơ được quản lý đúng cách, nó có thể được chuyển thành <em>phân hữu cơ</em>, có lợi cho sức khỏe của đất.", ex:"<strong>Compost</strong> (phân hữu cơ/compost) được tạo ra từ rác hữu cơ phân hủy và rất tốt cho đất. Từ khóa: \"organic waste\" → \"beneficial for soil health\"." },
+  { q: "The government is implementing stricter regulations to ensure that household waste is disposed of safely and does not end up in a _____.", opts:["A. layer","B. pile","C. landfill","D. rinse out"], ans:"C", vi:"Chính phủ đang thực hiện các quy định chặt chẽ hơn để đảm bảo rác thải sinh hoạt không bị đổ vào <em>bãi chôn lấp</em>.", ex:"<strong>Landfill</strong> (bãi chôn lấp rác) là nơi rác thải được chôn lấp. Cụm \"end up in a landfill\" là cụm từ cố định rất thông dụng trong tiếng Anh về môi trường." },
+  { q: "Plastic pollution has become a serious issue as oceans are filled with _____ materials that take centuries to break down.", opts:["A. reusable","B. eco-friendly","C. non-biodegradable","D. decomposed"], ans:"C", vi:"Ô nhiễm nhựa đã trở thành vấn đề nghiêm trọng khi đại dương đầy ắp các vật liệu <em>không phân hủy sinh học</em> cần hàng thế kỷ để phân rã.", ex:"<strong>Non-biodegradable</strong> = không phân hủy sinh học. Từ khóa \"take centuries to break down\" chỉ rõ đây là vật liệu không thể phân hủy tự nhiên." },
+  { q: "The presence of _____ water in the city has led to an outbreak of diseases affecting thousands of people.", opts:["A. contaminated","B. leftover","C. medium-term","D. clean-up"], ans:"A", vi:"Sự hiện diện của nước <em>bị ô nhiễm</em> trong thành phố đã dẫn đến dịch bệnh ảnh hưởng hàng nghìn người.", ex:"<strong>Contaminated water</strong> = nước bị ô nhiễm. Chỉ từ này phù hợp với ngữ cảnh gây ra \"outbreak of diseases\" (dịch bệnh)." },
+  { q: "To encourage sustainability, supermarkets are shifting from plastic bags to _____ bags made from recycled materials.", opts:["A. disposable","B. single-use","C. reusable","D. contaminated"], ans:"C", vi:"Để khuyến khích tính bền vững, các siêu thị đang chuyển từ túi nhựa sang túi <em>có thể tái sử dụng</em> làm từ vật liệu tái chế.", ex:"<strong>Reusable</strong> (có thể tái sử dụng) phù hợp với ngữ cảnh \"made from recycled materials\" và mục tiêu \"sustainability\". Disposable và single-use đều có nghĩa ngược lại." },
+  { q: "Governments should develop long-term strategies to tackle pollution instead of focusing only on _____ solutions.", opts:["A. in the long run","B. medium-/short-term","C. eco-friendly","D. fruit peel"], ans:"B", vi:"Chính phủ nên phát triển chiến lược dài hạn thay vì chỉ tập trung vào các giải pháp <em>ngắn/trung hạn</em>.", ex:"<strong>Medium-/short-term</strong> đối lập trực tiếp với \"long-term strategies\" trong câu. Câu cấu trúc: instead of A → B, nên B phải trái nghĩa với A." },
+  { q: "Excessive use of plastic _____ has led to an alarming increase in environmental pollution.", opts:["A. footprint","B. peel","C. rinse","D. packaging"], ans:"D", vi:"Việc sử dụng quá mức <em>bao bì</em> nhựa đã dẫn đến sự gia tăng đáng báo động về ô nhiễm môi trường.", ex:"<strong>Packaging</strong> (bao bì, đóng gói) là loại đồ nhựa phổ biến nhất gây ô nhiễm. \"Plastic packaging\" là collocation tự nhiên và phổ biến." },
+  { q: "Organic materials can _____ naturally, providing nutrients back to the earth when managed properly.", opts:["A. release","B. reuse","C. decompose","D. recycle"], ans:"C", vi:"Vật liệu hữu cơ có thể <em>phân hủy</em> tự nhiên, cung cấp chất dinh dưỡng trả lại cho đất.", ex:"<strong>Decompose</strong> (phân hủy) là quá trình vật liệu hữu cơ bị phân rã tự nhiên. Từ khóa: \"naturally\" và \"providing nutrients back to the earth\"." },
+  { q: "Choosing _____ materials for building projects can help conserve natural resources and reduce waste.", opts:["A. sustainable","B. reusable","C. single-use","D. recyclable"], ans:"A", vi:"Chọn vật liệu <em>bền vững</em> cho các dự án xây dựng có thể giúp bảo tồn tài nguyên thiên nhiên và giảm lãng phí.", ex:"<strong>Sustainable materials</strong> = vật liệu bền vững, là khái niệm bao hàm cả bảo tồn tài nguyên lẫn giảm rác thải. Reusable và recyclable chỉ một khía cạnh nhỏ." },
+  { q: "Nuclear _____ can cause serious damage to the environment if not disposed of properly.", opts:["A. packaging","B. waste","C. container","D. leftover"], ans:"B", vi:"<em>Chất thải</em> hạt nhân có thể gây hại nghiêm trọng cho môi trường nếu không được xử lý đúng cách.", ex:"<strong>Nuclear waste</strong> (chất thải hạt nhân) là collocation cố định. Các từ còn lại không đi với \"nuclear\" trong ngữ cảnh này." },
+  { q: "Community efforts to _____ local parks can significantly improve the health of our environment.", opts:["A. get rid of","B. go green","C. clean up","D. rinse out"], ans:"C", vi:"Nỗ lực cộng đồng nhằm <em>dọn dẹp</em> công viên địa phương có thể cải thiện đáng kể sức khỏe môi trường.", ex:"<strong>Clean up</strong> = dọn dẹp, làm sạch. Đây là cụm động từ phù hợp nhất với \"local parks\". Go green = trở nên xanh hơn (nói chung), get rid of = loại bỏ." },
+  { q: "Reducing our _____ is essential for combating climate change and protecting future generations.", opts:["A. cardboard","B. leftover","C. fruit peel","D. carbon footprint"], ans:"D", vi:"Giảm <em>dấu chân carbon</em> là điều cần thiết để chống biến đổi khí hậu và bảo vệ các thế hệ tương lai.", ex:"<strong>Carbon footprint</strong> (dấu chân carbon) là từ khóa chính trong các vấn đề biến đổi khí hậu. Câu đề cập \"combating climate change\" nên đây là lựa chọn duy nhất hợp lý." },
+],
+
+unit6: [
+  { q: "_____ learning experiences are now possible thanks to adaptive algorithms that cater to individual educational needs.", opts:["A. Human-like","B. Interactive","C. Personalised","D. Virtual"], ans:"C", vi:"Các trải nghiệm học tập <em>được cá nhân hóa</em> giờ đây có thể thực hiện được nhờ các thuật toán thích ứng phục vụ nhu cầu giáo dục cá nhân.", ex:"<strong>Personalised</strong> (được cá nhân hóa) phù hợp nhất với \"cater to individual educational needs\" (đáp ứng nhu cầu từng cá nhân). Adaptive algorithms → personalised learning." },
+  { q: "The _____ robotics systems have revolutionized manufacturing with their precision and efficiency.", opts:["A. advanced","B. real-time","C. effortless","D. self-driving"], ans:"A", vi:"Các hệ thống robot <em>tiên tiến</em> đã cách mạng hóa ngành sản xuất với độ chính xác và hiệu quả của chúng.", ex:"<strong>Advanced robotics systems</strong> = hệ thống robot tiên tiến. Đây là collocation tự nhiên nhất trong ngữ cảnh công nghiệp và AI." },
+  { q: "Data scientists can _____ vast amounts of information to uncover patterns that were previously undetectable.", opts:["A. programme","B. provoke","C. upgrade","D. analyse"], ans:"D", vi:"Các nhà khoa học dữ liệu có thể <em>phân tích</em> lượng lớn thông tin để khám phá các mẫu trước đây không thể phát hiện.", ex:"<strong>Analyse</strong> (phân tích) là động từ phù hợp nhất với \"vast amounts of information\" và \"uncover patterns\". Provoke = khiêu khích, upgrade = nâng cấp, không hợp ngữ cảnh." },
+  { q: "A _____ can provide instant customer service, answering queries at any time of the day.", opts:["A. command","B. chatbot","C. recognition","D. evolution"], ans:"B", vi:"Một <em>chatbot</em> có thể cung cấp dịch vụ khách hàng tức thì, trả lời câu hỏi vào bất kỳ thời điểm nào trong ngày.", ex:"<strong>Chatbot</strong> = chương trình trò chuyện tự động. Từ khóa \"instant customer service\" và \"answering queries\" chỉ rõ đây là chatbot." },
+  { q: "When _____ with smart devices, users can experience a seamless integration of technology into their lives.", opts:["A. analysing","B. distinguishing","C. programming","D. interacting"], ans:"D", vi:"Khi <em>tương tác</em> với các thiết bị thông minh, người dùng có thể trải nghiệm sự tích hợp liền mạch của công nghệ vào cuộc sống.", ex:"<strong>Interacting with smart devices</strong> = tương tác với thiết bị thông minh. Đây là cụm từ cố định trong ngữ cảnh IoT và AI." },
+  { q: "_____ experience with coding can provide valuable insights into how artificial intelligence operates.", opts:["A. Self-driving","B. Capable","C. Hands-on","D. Robotic"], ans:"C", vi:"Kinh nghiệm <em>thực hành</em> về lập trình có thể cung cấp những hiểu biết quý giá về cách AI hoạt động.", ex:"<strong>Hands-on experience</strong> = kinh nghiệm thực hành trực tiếp. Đây là collocation cố định, khác với \"theoretical experience\"." },
+  { q: "The _____ era has been significantly shaped by the development of intelligent systems that can process vast amounts of data.", opts:["A. logical","B. virtual","C. digital","D. advanced"], ans:"C", vi:"Kỷ nguyên <em>kỹ thuật số</em> đã được định hình đáng kể bởi sự phát triển của các hệ thống thông minh có thể xử lý lượng dữ liệu khổng lồ.", ex:"<strong>Digital era</strong> (kỷ nguyên kỹ thuật số) là cụm từ cố định, dùng để chỉ thời đại công nghệ số hiện nay." },
+  { q: "The _____ of predictions in fields like weather forecasting has improved dramatically with the integration of machine learning models.", opts:["A. platform","B. accuracy","C. drawback","D. gadget"], ans:"B", vi:"<em>Độ chính xác</em> của các dự báo trong các lĩnh vực như dự báo thời tiết đã được cải thiện đáng kể nhờ tích hợp các mô hình học máy.", ex:"<strong>Accuracy</strong> (độ chính xác) là danh từ phù hợp nhất với ngữ cảnh \"predictions\" và \"improved dramatically\". Machine learning cải thiện độ chính xác, không phải platform hay gadget." },
+  { q: "Social media has evolved into a powerful _____ for AI, with algorithms curating personalized content for users.", opts:["A. security","B. real-time","C. distance-learning","D. platform"], ans:"D", vi:"Mạng xã hội đã phát triển thành một <em>nền tảng</em> mạnh mẽ cho AI, với các thuật toán tuyển chọn nội dung được cá nhân hóa cho người dùng.", ex:"<strong>Platform</strong> (nền tảng) là từ dùng để chỉ môi trường/hệ thống mà AI hoạt động trên đó. \"Social media as a platform for AI\" là cách diễn đạt tự nhiên." },
+  { q: "A diverse _____ of applications in artificial intelligence showcases its versatility, from healthcare diagnostics to financial market analysis.", opts:["A. disinformation","B. portfolio","C. chatbot","D. gadget"], ans:"B", vi:"Một <em>danh mục</em> ứng dụng đa dạng trong AI thể hiện tính linh hoạt của nó, từ chẩn đoán y tế đến phân tích thị trường tài chính.", ex:"<strong>Portfolio</strong> = danh mục, bộ sưu tập. \"A diverse portfolio of applications\" = danh mục ứng dụng đa dạng. Đây là cách dùng portfolio theo nghĩa bóng." },
+  { q: "These systems are capable _____ learning and adapting, which enables them to perform complex tasks with minimal human intervention.", opts:["A. up","B. with","C. to","D. of"], ans:"D", vi:"Các hệ thống này có khả năng <em>học</em> và thích nghi, cho phép chúng thực hiện các tác vụ phức tạp với sự can thiệp tối thiểu của con người.", ex:"<strong>Capable of</strong> là cấu trúc cố định: be capable of + V-ing. Không dùng capable to, capable with hay capable up." },
+  { q: "Farmers benefit _____ agricultural drones that can monitor crops and analyze soil conditions, optimizing yields and resources.", opts:["A. from","B. about","C. of","D. down"], ans:"A", vi:"Nông dân được hưởng lợi <em>từ</em> máy bay không người lái nông nghiệp có thể theo dõi mùa màng và phân tích điều kiện đất.", ex:"<strong>Benefit from</strong> là phrasal verb cố định = hưởng lợi từ. Không nói benefit about hay benefit of." },
+  { q: "While there is concern about intelligent machines starting to _____ certain jobs, they also create new opportunities for human workers.", opts:["A. give up","B. take with","C. go on","D. take over"], ans:"D", vi:"Trong khi có lo ngại về việc các máy móc thông minh bắt đầu <em>tiếp quản</em> một số công việc nhất định, chúng cũng tạo ra cơ hội mới cho người lao động.", ex:"<strong>Take over</strong> = tiếp quản, đảm nhiệm. \"Machines taking over jobs\" là cụm từ rất phổ biến trong các thảo luận về AI và tương lai việc làm." },
+  { q: "The old astronomer patiently made his _____ and wrote down what he saw.", opts:["A. observation","B. observatory","C. observe","D. observer"], ans:"A", vi:"Nhà thiên văn học già kiên nhẫn thực hiện các <em>quan sát</em> của mình và ghi lại những gì ông thấy.", ex:"<strong>Observation</strong> (danh từ) = sự quan sát, điều quan sát được. Sau \"his\" cần danh từ. Observatory = đài thiên văn (nơi chốn), observe = động từ, observer = người quan sát." },
+  { q: "One of the popular _____ used in smartphones at present is voice recognition.", opts:["A. applicant","B. applicable","C. applications","D. apply"], ans:"C", vi:"Một trong những <em>ứng dụng</em> phổ biến được sử dụng trong điện thoại thông minh hiện nay là nhận dạng giọng nói.", ex:"<strong>Applications</strong> (ứng dụng phần mềm) là danh từ số nhiều phù hợp. Applicant = người xin việc, applicable = tính từ có thể áp dụng, apply = động từ." },
+],
+
+unit10: [
+  { q: "In order to succeed in a competitive job market, it is crucial to continuously _____ your skills and knowledge.", opts:["A. broaden","B. distract","C. maintain","D. imprison"], ans:"A", vi:"Để thành công trong thị trường việc làm cạnh tranh, điều quan trọng là liên tục <em>mở rộng</em> kỹ năng và kiến thức.", ex:"<strong>Broaden</strong> (mở rộng) phù hợp nhất với \"skills and knowledge\". Broaden your horizons/skills là collocation tự nhiên. Maintain = duy trì (không phát triển thêm)." },
+  { q: "Many universities offer _____ programs, allowing students to study from anywhere in the world.", opts:["A. night school","B. distance learning","C. martial arts","D. psychology"], ans:"B", vi:"Nhiều trường đại học cung cấp chương trình <em>học từ xa</em>, cho phép sinh viên học từ bất cứ đâu trên thế giới.", ex:"<strong>Distance learning</strong> = học từ xa, phù hợp với \"study from anywhere in the world\". Night school = học ban đêm (ở một địa điểm cụ thể)." },
+  { q: "Despite facing numerous _____ in her academic journey, she never gave up on her dream of becoming a scientist.", opts:["A. intelligence","B. distractions","C. hardships","D. governances"], ans:"C", vi:"Dù đối mặt với vô số <em>khó khăn</em> trong hành trình học thuật, cô ấy không bao giờ từ bỏ ước mơ trở thành nhà khoa học.", ex:"<strong>Hardships</strong> (khó khăn, gian khổ) phù hợp với ngữ cảnh vượt khó. Distractions = sự xao nhãng (không phải vượt qua được); intelligence và governance không hợp nghĩa." },
+  { q: "Learning a second language can significantly boost your cognitive abilities and overall _____.", opts:["A. intelligence","B. hardship","C. martial art","D. discipline"], ans:"A", vi:"Học một ngôn ngữ thứ hai có thể thúc đẩy đáng kể khả năng nhận thức và <em>trí thông minh</em> tổng thể của bạn.", ex:"<strong>Intelligence</strong> (trí thông minh) kết hợp với \"cognitive abilities\" tạo thành ý nghĩa hoàn chỉnh. \"Boost your intelligence\" là cụm tự nhiên." },
+  { q: "The school provides a _____ curriculum that includes arts, sports, and academics to help students develop in all aspects.", opts:["A. well-rounded","B. widened","C. complex","D. relevant"], ans:"A", vi:"Trường cung cấp chương trình học <em>toàn diện</em> bao gồm nghệ thuật, thể thao và học thuật để giúp học sinh phát triển toàn diện.", ex:"<strong>Well-rounded curriculum</strong> = chương trình học toàn diện, bao gồm nhiều lĩnh vực. \"Well-rounded\" là tính từ cố định dùng cho chương trình giáo dục." },
+  { q: "Many adults who were unable to complete their education earlier choose to attend _____ to improve their qualifications.", opts:["A. distance learning","B. learning community","C. adult education","D. complex training"], ans:"C", vi:"Nhiều người lớn không thể hoàn thành việc học trước đây chọn tham gia <em>giáo dục người lớn</em> để nâng cao trình độ.", ex:"<strong>Adult education</strong> = giáo dục người lớn, là chương trình đặc biệt dành cho người đã đi làm hoặc bỏ học. Phù hợp với ngữ cảnh \"improve their qualifications\"." },
+  { q: "She took an online course to _____ her French before moving to Paris for work.", opts:["A. brush up","B. widen","C. imprison","D. distract"], ans:"A", vi:"Cô ấy tham gia khóa học trực tuyến để <em>ôn lại</em> tiếng Pháp trước khi chuyển đến Paris làm việc.", ex:"<strong>Brush up (on)</strong> = ôn lại, làm mới lại kỹ năng đã biết. Đây là idiom phổ biến: \"brush up your French/English\"." },
+  { q: "It's never too late to enroll _____ a course and start learning something new.", opts:["A. on","B. at","C. to","D. with"], ans:"A", vi:"Không bao giờ là quá muộn để đăng ký <em>vào</em> một khóa học và bắt đầu học điều mới.", ex:"<strong>Enroll on</strong> a course là cách dùng chuẩn trong tiếng Anh Anh. Trong tiếng Anh Mỹ dùng \"enroll in\", nhưng đáp án đúng ở đây là <strong>A. on</strong>." },
+  { q: "It is important to stay _____ about global issues to make informed decisions as a responsible citizen.", opts:["A. broadened","B. informed","C. imprisoned","D. distracted"], ans:"B", vi:"Điều quan trọng là luôn <em>cập nhật thông tin</em> về các vấn đề toàn cầu để đưa ra quyết định sáng suốt với tư cách là công dân có trách nhiệm.", ex:"<strong>Stay informed</strong> = luôn được cập nhật thông tin. \"Stay + adjective\" là cấu trúc dùng để chỉ trạng thái duy trì." },
+  { q: "The school aims to create a strong _____ where students and teachers collaborate and support each other.", opts:["A. hardship","B. distraction","C. imprisonment","D. learning community"], ans:"D", vi:"Trường nhằm tạo ra một <em>cộng đồng học tập</em> mạnh mẽ nơi học sinh và giáo viên hợp tác và hỗ trợ lẫn nhau.", ex:"<strong>Learning community</strong> = cộng đồng học tập. Phù hợp với ngữ cảnh \"collaborate and support each other\"." },
+  { q: "Continuing education can _____ your career prospects.", opts:["A. wonder","B. imprison","C. boost","D. overcome"], ans:"C", vi:"Giáo dục liên tục có thể <em>thúc đẩy</em> triển vọng nghề nghiệp của bạn.", ex:"<strong>Boost</strong> (thúc đẩy, nâng cao) là động từ phù hợp với \"career prospects\". Cụm \"boost your career\" là collocation rất tự nhiên." },
+  { q: "Lifelong learning can help you _____ your horizons and see the world in new ways.", opts:["A. imprison","B. wonder","C. maintain","D. expand"], ans:"D", vi:"Học tập suốt đời có thể giúp bạn <em>mở rộng</em> tầm nhìn và nhìn thế giới theo những cách mới.", ex:"<strong>Expand your horizons</strong> = mở rộng tầm nhìn/kiến thức. Đây là idiom cố định. \"Broaden\" cũng dùng được nhưng không có trong lựa chọn." },
+  { q: "It's important to avoid _____ when you're trying to learn something new.", opts:["A. hardships","B. distractions","C. pursuit","D. determination"], ans:"B", vi:"Điều quan trọng là tránh <em>sự xao nhãng</em> khi bạn đang cố gắng học điều gì đó mới.", ex:"<strong>Distractions</strong> (sự xao nhãng, mất tập trung) là điều cần tránh khi học. Hardships = khó khăn (không thể \"tránh\" mà phải \"vượt qua\")." },
+  { q: "It's important to _____ your curiosity and keep learning throughout your life.", opts:["A. imprison","B. wonder","C. maintain","D. raise"], ans:"C", vi:"Điều quan trọng là <em>duy trì</em> sự tò mò và tiếp tục học suốt đời.", ex:"<strong>Maintain your curiosity</strong> = duy trì sự tò mò. Maintain + noun là cấu trúc phổ biến: maintain interest/motivation/curiosity." },
+  { q: "Don't let obstacles stand in the way of your _____ of knowledge.", opts:["A. hardship","B. distraction","C. pursuit","D. education"], ans:"C", vi:"Đừng để những chướng ngại vật cản trở <em>sự theo đuổi</em> tri thức của bạn.", ex:"<strong>Pursuit of knowledge</strong> = sự theo đuổi tri thức. Cụm \"pursuit of knowledge/happiness/excellence\" là idiom cố định trong tiếng Anh." },
+],
+
+causative: [
+  { q: "My sister _____ her car pierced last weekend.", opts:["A. did","B. got","C. made","D. took"], ans:"B", vi:"Chị gái tôi đã cho xe của mình được xỏ (pierced) vào cuối tuần trước.", ex:"<strong>Get + O vật + V3/ed</strong> (passive causative). \"got her car pierced\" = nhờ người làm một điều gì đó cho vật. Dùng GET vì chủ thể là người trực tiếp thu xếp." },
+  { q: "You'd better get someone _____ your house.", opts:["A. redecorate","B. redecorated","C. to be redecorated","D. to redecorate"], ans:"D", vi:"Bạn nên nhờ ai đó <em>trang trí lại</em> ngôi nhà của bạn.", ex:"<strong>Get + someone (O người) + to V</strong> = active causative với GET. \"Get someone to do sth\" = nhờ ai đó làm gì." },
+  { q: "The patient _____ his blood tested to find out the cause of his breakdown.", opts:["A. asked","B. had","C. ordered","D. took"], ans:"B", vi:"Bệnh nhân đã cho xét nghiệm máu để tìm ra nguyên nhân sụp đổ của mình.", ex:"<strong>Have + O vật + V3/ed</strong> (passive causative). \"had his blood tested\" = để ai đó xét nghiệm máu cho mình. HAD + blood (vật) + tested (V3)." },
+  { q: "The teacher had the students _____ an essay on the positive and negative effects that modern technology has on children.", opts:["A. to write","B. to be written","C. write","D. writing"], ans:"C", vi:"Giáo viên yêu cầu học sinh <em>viết</em> một bài luận về tác động tích cực và tiêu cực của công nghệ hiện đại đối với trẻ em.", ex:"<strong>Have + O người + V bare</strong> (active causative). \"had the students write\" = yêu cầu học sinh viết. Sau HAVE + người → V nguyên mẫu không TO." },
+  { q: "I wish my father had bought me a new mobile phone instead of having it _____ like that.", opts:["A. to repair","B. repaired","C. repairing","D. being repaired"], ans:"B", vi:"Tôi ước cha tôi đã mua cho tôi điện thoại mới thay vì cho sửa cái cũ như vậy.", ex:"<strong>Have + O vật + V3/ed</strong>. \"having it repaired\" = để người khác sửa nó. IT = vật → dùng V3/ed (repaired)." },
+  { q: "The A.I. expert wanted to have his assistant _____ the newly made robot.", opts:["A. activate","B. activated","C. activating","D. to activate"], ans:"A", vi:"Chuyên gia AI muốn trợ lý của mình <em>kích hoạt</em> con robot mới chế tạo.", ex:"<strong>Have + O người + V bare</strong>. \"have his assistant activate\" = nhờ trợ lý kích hoạt. ASSISTANT là người → V nguyên mẫu (activate)." },
+  { q: "The company had its AI system _____ to improve accuracy.", opts:["A. updated","B. update","C. updating","D. updates"], ans:"A", vi:"Công ty đã cho cập nhật hệ thống AI của mình để cải thiện độ chính xác.", ex:"<strong>Have + O vật + V3/ed</strong>. \"had its AI system updated\" = để người khác cập nhật hệ thống. AI SYSTEM là vật → V3 (updated)." },
+  { q: "We had the AI software _____ to comply with new regulations.", opts:["A. adjusts","B. adjust","C. adjusting","D. adjusted"], ans:"D", vi:"Chúng tôi đã cho điều chỉnh phần mềm AI để tuân thủ các quy định mới.", ex:"<strong>Have + O vật + V3/ed</strong>. AI SOFTWARE là vật → adjusted (V3). Không dùng adjust (V bare) vì sau vật cần V3." },
+  { q: "She had her assistant _____ the presentation for the meeting.", opts:["A. to prepare","B. prepare","C. prepared","D. to prepare"], ans:"B", vi:"Cô ấy nhờ trợ lý <em>chuẩn bị</em> bài thuyết trình cho cuộc họp.", ex:"<strong>Have + O người + V bare</strong>. HER ASSISTANT là người → V nguyên mẫu (prepare). Không dùng to prepare sau HAVE + người." },
+  { q: "You should _____ a professional to check your house for earthquake damage.", opts:["A. have","B. get","C. make","D. take"], ans:"B", vi:"Bạn nên <em>nhờ</em> một chuyên gia kiểm tra nhà để phát hiện thiệt hại động đất.", ex:"<strong>Get + someone + to V</strong>. \"get a professional to check\" = nhờ chuyên gia kiểm tra. GET + người + to V là cấu trúc causative chủ động." },
+  { q: "She had the mechanic _____ her car.", opts:["A. fixed","B. fix","C. fixing","D. to fix"], ans:"B", vi:"Cô ấy nhờ thợ máy <em>sửa</em> xe của mình.", ex:"<strong>Have + O người + V bare</strong>. THE MECHANIC là người → V nguyên mẫu (fix). \"had the mechanic fix\" = nhờ thợ máy sửa." },
+  { q: "She got her brother _____ the car for her.", opts:["A. washing","B. washed","C. wash","D. to wash"], ans:"D", vi:"Cô ấy nhờ anh trai <em>rửa</em> xe giúp mình.", ex:"<strong>Get + O người + to V</strong>. HER BROTHER là người → to wash. GET + người → to V (khác HAVE + người → V bare)." },
+  { q: "The manager got the documents _____ by the end of the day.", opts:["A. reviewed","B. review","C. reviewing","D. to review"], ans:"A", vi:"Người quản lý đã cho xem xét lại các tài liệu trước cuối ngày.", ex:"<strong>Get + O vật + V3/ed</strong>. THE DOCUMENTS là vật → V3 (reviewed). Get + vật + V3 = passive causative với GET." },
+  { q: "He had his assistant _____ the meeting minutes.", opts:["A. prepared","B. preparing","C. prepare","D. to prepare"], ans:"C", vi:"Anh ấy nhờ trợ lý <em>chuẩn bị</em> biên bản cuộc họp.", ex:"<strong>Have + O người + V bare</strong>. HIS ASSISTANT là người → V bare (prepare). Lưu ý: cần phân biệt người/vật để chọn V bare hay V3." },
+  { q: "They had the lawyer _____ the contract.", opts:["A. review","B. reviewed","C. reviewing","D. to review"], ans:"A", vi:"Họ nhờ luật sư <em>xem xét</em> hợp đồng.", ex:"<strong>Have + O người + V bare</strong>. THE LAWYER là người → V bare (review). Không dùng reviewed vì lawyer là người (chủ động làm)." },
+  { q: "As soon as Dad _____, we can leave.", opts:["A. got the car to start","B. has got the car started","C. got started the car","D. was got starting the car"], ans:"B", vi:"Ngay khi bố <em>cho nổ xe</em>, chúng ta có thể đi.", ex:"<strong>Have/Get + O vật + V3</strong>. \"has got the car started\" = passive causative, bố nhờ ai hoặc tự làm cho xe nổ máy. As soon as → dùng thì hiện tại hoàn thành." },
+  { q: "We are going to _____ next June, or else they will be expired.", opts:["A. get our passports renewed","B. get to renew our passports","C. have had our passports renewed","D. have our passports to renew"], ans:"A", vi:"Chúng tôi sẽ cho gia hạn hộ chiếu vào tháng Sáu tới, nếu không chúng sẽ hết hạn.", ex:"<strong>Get + O vật + V3</strong>. \"get our passports renewed\" = passive causative, nhờ người gia hạn hộ chiếu. OUR PASSPORTS là vật → V3 (renewed)." },
+  { q: "Samsung _____ by those who have bought them for technical faults.", opts:["A. has all Galaxy Note 7 returned","B. has all Galaxy Note 7 to returned","C. made all Galaxy Note 7 return","D. made all Galaxy Note 7 returned"], ans:"D", vi:"Samsung đã <em>cho thu hồi</em> tất cả Galaxy Note 7 từ những người đã mua vì lỗi kỹ thuật.", ex:"<strong>Make + O vật + V3</strong>. \"made all Galaxy Note 7 returned\" = Samsung thu hồi (passive). GALAXY NOTE 7 là vật → V3 (returned)." },
+  { q: "The robot manufacturer _____ their outdated robots for the next generation robots.", opts:["A. asked his customers exchange","B. got his customers exchanged","C. had his customers exchanged","D. had his customers exchange"], ans:"D", vi:"Nhà sản xuất robot đã <em>yêu cầu khách hàng đổi</em> robot cũ lấy robot thế hệ mới.", ex:"<strong>Have + O người + V bare</strong>. HIS CUSTOMERS là người → V bare (exchange). Không dùng exchanged vì customers là người chủ động thực hiện hành động." },
+  { q: "Can we _____ this summer?", opts:["A. get installed air-conditioning","B. get air-conditioning to install","C. have air-conditioning installed","D. have installed air-conditioning"], ans:"C", vi:"Chúng ta có thể <em>lắp điều hòa</em> mùa hè này không?", ex:"<strong>Have + O vật + V3</strong>. \"have air-conditioning installed\" = passive causative, nhờ người lắp điều hòa. AIR-CONDITIONING là vật → V3 (installed). Vật phải đứng trước V3." },
+],
+
+reported: [
+  { q: "My teacher advised me _____ out more about the college I wanted to apply to.", opts:["A. finding","B. to find","C. find","D. found"], ans:"B", vi:"Giáo viên khuyên tôi <em>tìm hiểu</em> thêm về trường đại học tôi muốn nộp đơn.", ex:"<strong>Advise + O + to V</strong>. Sau advise dùng: advise someone to do sth. \"advised me to find out\" = khuyên tôi tìm hiểu." },
+  { q: "My friend _____ me to send him some information about the course I was taking.", opts:["A. told","B. advised","C. offered","D. warned"], ans:"A", vi:"Bạn tôi <em>bảo</em> tôi gửi cho anh ấy một số thông tin về khóa học tôi đang theo.", ex:"<strong>Tell + O + to V</strong>. \"told me to send\" = bảo tôi gửi. Advised = khuyên (có sắc thái tư vấn, không phải chỉ thị đơn giản như đây)." },
+  { q: "I couldn't move the piano alone, so I asked Tom _____.", opts:["A. giving a hand","B. gave a hand","C. to give a hand","D. give a hand"], ans:"C", vi:"Tôi không thể dịch chuyển cây đàn piano một mình, vì vậy tôi nhờ Tom <em>giúp một tay</em>.", ex:"<strong>Ask + O + to V</strong>. \"asked Tom to give a hand\" = nhờ Tom giúp. Give a hand = giúp đỡ. Ask someone to do sth là cấu trúc cố định." },
+  { q: "I told you _____ switch off the computer, didn't I?", opts:["A. don't","B. not","C. not to","D. to not"], ans:"C", vi:"Tôi đã bảo bạn <em>không</em> tắt máy tính, phải không?", ex:"<strong>Tell + O + not to V</strong> (phủ định). \"told you not to switch off\" = bảo không tắt. Phủ định trong reported speech: not to + V." },
+  { q: "James _____ him up when the bus reached the square.", opts:["A. told me wake","B. asked me to wake","C. said me to wake","D. requested me waking"], ans:"B", vi:"James <em>nhờ tôi đánh thức</em> anh ấy khi xe buýt đến quảng trường.", ex:"<strong>Ask + O + to V</strong>. \"asked me to wake him up\" = nhờ đánh thức. SAY không dùng với O người trực tiếp; REQUEST + O + to V (ít phổ biến hơn nhưng C sai ngữ pháp)." },
+  { q: "Tom asked _____ him some money.", opts:["A. her to lend","B. her lending","C. she has lent","D. she lends"], ans:"A", vi:"Tom nhờ cô ấy <em>cho vay</em> một ít tiền.", ex:"<strong>Ask + O + to V</strong>. \"asked her to lend\" = nhờ cô ấy cho vay. Sau ask cần tân ngữ (her) rồi to V, không dùng V-ing hay mệnh đề." },
+  { q: "The policeman warned us _____ in the deep river.", opts:["A. to swim","B. don't swim","C. to not swim","D. not to swim"], ans:"D", vi:"Cảnh sát cảnh báo chúng tôi <em>không bơi</em> ở sông sâu.", ex:"<strong>Warn + O + not to V</strong>. \"warned us not to swim\" = cảnh báo không bơi. Phủ định chuẩn: not to + V (không phải to not V)." },
+  { q: "Mary told Jack _____ the word to Jane somehow that she _____ to reach her during the early hours.", opts:["A. passing / will try","B. he will pass / tried","C. to pass / would be trying","D. he passed / have tried"], ans:"C", vi:"Mary bảo Jack <em>chuyển lời</em> đến Jane rằng cô ấy <em>sẽ cố</em> liên lạc vào buổi sáng sớm.", ex:"<strong>Tell + O + to V</strong> và backshift (lùi thì). \"told Jack to pass\" + mệnh đề tường thuật: will try → would be trying." },
+  { q: "The mother told her son _____ so impolitely.", opts:["A. not behave","B. not to behave","C. not behaving","D. did not behave"], ans:"B", vi:"Người mẹ bảo con trai <em>không được cư xử</em> thô lỗ như vậy.", ex:"<strong>Tell + O + not to V</strong>. \"told her son not to behave\" = bảo không cư xử vậy. Cấu trúc phủ định của reported speech: not to + V." },
+  { q: "If you saw a lawyer, he'd advise you _____ legal action.", opts:["A. take","B. taking","C. to take","D. not to take"], ans:"C", vi:"Nếu bạn gặp luật sư, anh ấy sẽ khuyên bạn <em>thực hiện</em> hành động pháp lý.", ex:"<strong>Advise + O + to V</strong>. \"advise you to take legal action\" = khuyên thực hiện hành động pháp lý. Câu điều kiện loại 2 nhưng cấu trúc advise vẫn dùng to V." },
+  { q: "\"Please help me with the homework,\" he said.", opts:["A. He asked me to help him with the homework.","B. He requested me help with the homework.","C. He told me to help him with the homework.","D. He offered helping him with the homework."], ans:"A", vi:"\"Làm ơn giúp tôi với bài tập này\" → Anh ấy nhờ tôi giúp bài tập.", ex:"<strong>Ask + O + to V</strong>. \"Please help me\" = lời nhờ vả → ask. A đúng vì: asked me to help him. C dùng told (= bảo/chỉ thị, quá mạnh). B: requested me help sai ngữ pháp." },
+  { q: "\"Don't leave the door open,\" she said.", opts:["A. She ordered me not leaving the door open.","B. She told me not to leave the door open.","C. She advised me not to leave the door open.","D. She suggested not leaving the door open."], ans:"B", vi:"\"Đừng để cửa mở\" → Cô ấy bảo tôi đừng để cửa mở.", ex:"<strong>Tell + O + not to V</strong>. \"Don't...\" = mệnh lệnh → tell. \"told me not to leave\" = bảo không để cửa mở. Advised có sắc thái khuyên (nhẹ hơn mệnh lệnh)." },
+  { q: "\"I will carry the bags for you,\" he said.", opts:["A. He offered carrying the bags for me.","B. He offered to carry the bags for me.","C. He advised me to carry the bags.","D. He suggested me carrying the bags."], ans:"B", vi:"\"Tôi sẽ xách túi cho bạn\" → Anh ấy đề nghị xách túi cho tôi.", ex:"<strong>Offer + to V</strong>. \"I will...for you\" = đề nghị → offer. OFFER + to V (không phải offer + V-ing). B đúng: offered to carry." },
+  { q: "\"You should drink more water,\" she said.", opts:["A. She advised me to drink more water.","B. She suggested drinking more water.","C. She recommended me to drink more water.","D. She told me drinking more water."], ans:"A", vi:"\"Bạn nên uống nhiều nước hơn\" → Cô ấy khuyên tôi uống nhiều nước hơn.", ex:"<strong>Advise + O + to V</strong>. \"You should...\" = lời khuyên → advise. A đúng. B (suggest + V-ing) không có tân ngữ 'me'. C sai vì recommend me to V không chuẩn." },
+  { q: "\"Don't forget to email me,\" she said.", opts:["A. She reminded me to email her.","B. She advised me not to forget emailing her.","C. She told me don't forget emailing her.","D. She reminded me emailing her."], ans:"A", vi:"\"Đừng quên gửi email cho tôi\" → Cô ấy nhắc nhở tôi gửi email cho cô ấy.", ex:"<strong>Remind + O + to V</strong>. \"Don't forget to...\" = nhắc nhở → remind. A đúng: reminded me to email her. Remind + to V (không phải V-ing)." },
+  { q: "\"You must wear a helmet,\" he said.", opts:["A. He ordered me wearing a helmet.","B. He told me to wear a helmet.","C. He suggested wearing a helmet.","D. He advised me wearing a helmet."], ans:"B", vi:"\"Bạn phải đội mũ bảo hiểm\" → Anh ấy bảo tôi đội mũ bảo hiểm.", ex:"<strong>Tell + O + to V</strong>. \"must\" = chỉ thị mạnh → tell/order. B dùng tell + to wear. A sai ngữ pháp (order + to V không phải V-ing)." },
+  { q: "\"I'll give you a call tomorrow,\" he said.", opts:["A. He promised calling me tomorrow.","B. He said he will call me tomorrow.","C. He offered calling me tomorrow.","D. He promised to call me tomorrow."], ans:"D", vi:"\"Tôi sẽ gọi cho bạn ngày mai\" → Anh ấy hứa sẽ gọi cho tôi.", ex:"<strong>Promise + to V</strong>. \"I'll...\" = cam kết → promise. PROMISE + to V (không phải V-ing). B sai vì không lùi thì (will → would)." },
+  { q: "\"Please leave your shoes at the door,\" he said.", opts:["A. He ordered me leaving my shoes at the door.","B. He requested me to leave my shoes at the door.","C. He told me leaving my shoes at the door.","D. He suggested leaving my shoes at the door."], ans:"B", vi:"\"Vui lòng để giày ở cửa\" → Anh ấy yêu cầu tôi để giày ở cửa.", ex:"<strong>Request + O + to V</strong>. \"Please...\" = yêu cầu lịch sự → request. B đúng: requested me to leave. Request + O + to V là cấu trúc chuẩn." },
+  { q: "\"Don't go out in the rain,\" she said.", opts:["A. She warned me not to go out in the rain.","B. She suggested not going out in the rain.","C. She told me not going out in the rain.","D. She reminded me not to go out in the rain."], ans:"A", vi:"\"Đừng ra ngoài trong mưa\" → Cô ấy cảnh báo tôi không ra ngoài.", ex:"<strong>Warn + O + not to V</strong>. \"Don't...\" kết hợp với ngữ cảnh nguy hiểm (mưa) → warn. \"warned me not to go out\" = cảnh báo không ra ngoài." },
+  { q: "\"You should apologize to her,\" he said.", opts:["A. He suggested apologizing to her.","B. He advised me to apologize to her.","C. He told me to apologize to her.","D. He recommended apologizing to her."], ans:"B", vi:"\"Bạn nên xin lỗi cô ấy\" → Anh ấy khuyên tôi xin lỗi cô ấy.", ex:"<strong>Advise + O + to V</strong>. \"You should...\" = lời khuyên → advise. B đúng: advised me to apologize. A và D (suggest/recommend + V-ing) không có tân ngữ 'me'." },
+],
+
+phrasal3: [
+  { q: "Some people may _____ certain professions, but it's important to respect all types of work.", opts:["A. keep up with","B. look down on","C. live up","D. go in for"], ans:"B", vi:"Một số người có thể <em>coi thường</em> một số nghề nghiệp, nhưng điều quan trọng là tôn trọng mọi loại công việc.", ex:"<strong>Look down on</strong> = coi thường, khinh thường. Đây là three-word phrasal verb. Phù hợp với ngữ cảnh: some people have negative attitude toward certain jobs." },
+  { q: "It can be challenging to _____ high expectations in a demanding career, but perseverance is key.", opts:["A. cut down on","B. get through to","C. put up with","D. live up to"], ans:"D", vi:"Có thể khó khăn để <em>đáp ứng</em> những kỳ vọng cao trong sự nghiệp đòi hỏi, nhưng sự kiên trì là chìa khóa.", ex:"<strong>Live up to</strong> = đáp ứng (kỳ vọng), sống đúng với (tiêu chuẩn). \"live up to high expectations\" là collocation rất phổ biến." },
+  { q: "To succeed in a team environment, it's important to _____ colleagues and build positive relationships.", opts:["A. get on with","B. get through to","C. live up to","D. put up with"], ans:"A", vi:"Để thành công trong môi trường nhóm, điều quan trọng là <em>hòa hợp với</em> đồng nghiệp và xây dựng mối quan hệ tích cực.", ex:"<strong>Get on with</strong> = hòa hợp với, có quan hệ tốt với. \"get on with colleagues\" = hòa hợp với đồng nghiệp. Đây là phrasal verb rất thông dụng." },
+  { q: "Many people _____ retirement, envisioning a time of relaxation and leisure.", opts:["A. cut down on","B. got on with","C. looked forward to","D. went in for"], ans:"C", vi:"Nhiều người <em>mong đợi</em> lúc nghỉ hưu, hình dung đó là thời gian thư giãn và nghỉ ngơi.", ex:"<strong>Look forward to</strong> = mong đợi, trông chờ. \"look forward to retirement\" = mong đến lúc nghỉ hưu. To ở đây là giới từ → V-ing (looked forward to retiring)." },
+  { q: "To maintain a healthy work-life balance, it's important to _____ excessive overtime and prioritize personal time.", opts:["A. live up to","B. go in for","C. cut down on","D. get on with"], ans:"C", vi:"Để duy trì sự cân bằng giữa công việc và cuộc sống, điều quan trọng là <em>cắt giảm</em> làm thêm giờ quá mức.", ex:"<strong>Cut down on</strong> = giảm bớt, cắt giảm. \"cut down on excessive overtime\" = giảm làm thêm giờ. Đây là phrasal verb thường dùng với thói quen/hành động cần giảm bớt." },
+  { q: "In the fast-paced world of technology, it's important to _____ the latest trends and developments.", opts:["A. keep up with","B. get through to","C. put up with","D. look forward to"], ans:"A", vi:"Trong thế giới công nghệ nhanh chóng, điều quan trọng là <em>bắt kịp</em> các xu hướng và phát triển mới nhất.", ex:"<strong>Keep up with</strong> = bắt kịp, theo kịp. \"keep up with trends\" = bắt kịp xu hướng. Rất phổ biến trong ngữ cảnh công nghệ và học tập." },
+  { q: "In some work environments, employees may have to _____ difficult colleagues or demanding bosses.", opts:["A. put up with","B. look forward to","C. live up to","D. go in for"], ans:"A", vi:"Trong một số môi trường làm việc, nhân viên phải <em>chịu đựng</em> đồng nghiệp khó tính hoặc sếp khắt khe.", ex:"<strong>Put up with</strong> = chịu đựng, chấp nhận. \"put up with difficult colleagues\" = chịu đựng đồng nghiệp khó tính. Dùng khi phải chịu điều khó chịu." },
+  { q: "It's important for a mentor to be able to _____ their mentee and inspire them to achieve their career goals.", opts:["A. get on with","B. get through to","C. live up to","D. put up with"], ans:"B", vi:"Điều quan trọng là người hướng dẫn phải có thể <em>liên lạc/tiếp cận được</em> người học việc và truyền cảm hứng cho họ.", ex:"<strong>Get through to</strong> = liên lạc được với ai, tiếp cận/khiến ai đó hiểu. Ở đây nghĩa là mentor kết nối được và tác động đến người được hướng dẫn." },
+  { q: "Many young people are not afraid to _____ challenging career paths that require dedication and perseverance.", opts:["A. put up with","B. look forward to","C. live up to","D. go in for"], ans:"D", vi:"Nhiều người trẻ không ngại <em>theo đuổi</em> những con đường sự nghiệp thách thức đòi hỏi sự tận tâm và kiên trì.", ex:"<strong>Go in for</strong> = đam mê theo đuổi, tham gia. \"go in for challenging career paths\" = theo đuổi con đường nghề nghiệp thử thách." },
+  { q: "It's beneficial for employees to _____ their managers and learn from their leadership skills and experience.", opts:["A. look up to","B. go in for","C. cut down on","D. get on with"], ans:"A", vi:"Rất có ích cho nhân viên khi <em>ngưỡng mộ</em> quản lý của họ và học từ kỹ năng lãnh đạo.", ex:"<strong>Look up to</strong> = ngưỡng mộ, kính trọng. \"look up to their managers\" = ngưỡng mộ người quản lý. Đối lập với look down on (coi thường)." },
+  { q: "Taking responsibility and _____ mistakes is crucial for professional growth and development in any career.", opts:["A. cutting down on","B. getting on with","C. looking forward to","D. owning up to"], ans:"D", vi:"Chịu trách nhiệm và <em>thừa nhận</em> sai lầm là điều quan trọng cho sự phát triển nghề nghiệp.", ex:"<strong>Own up to</strong> = thừa nhận (lỗi lầm), nhận trách nhiệm. \"owning up to mistakes\" = thừa nhận sai lầm. Cấu trúc song song: \"Taking responsibility and owning up to...\"" },
+  { q: "I really _____ the weekend because I can relax and spend time with my family.", opts:["A. keep up with","B. look forward to","C. get on with","D. look down on"], ans:"B", vi:"Tôi thực sự <em>mong đợi</em> cuối tuần vì tôi có thể nghỉ ngơi và dành thời gian cho gia đình.", ex:"<strong>Look forward to</strong> = mong đợi. \"look forward to the weekend\" = trông chờ đến cuối tuần. Đây là cách dùng phổ biến nhất của phrasal verb này." },
+  { q: "It's important to _____ your colleagues at work to create a positive and productive environment.", opts:["A. get on with","B. put up with","C. go in for","D. cut down on"], ans:"A", vi:"Điều quan trọng là <em>hòa hợp với</em> đồng nghiệp để tạo ra môi trường tích cực và hiệu quả.", ex:"<strong>Get on with</strong> = hòa hợp với. Đây là điều cần chủ động xây dựng để tạo môi trường tốt, khác với put up with (chịu đựng bị động)." },
+  { q: "As a professional athlete, she always tries to _____ her coach's expectations.", opts:["A. put up with","B. live up to","C. get through to","D. go in for"], ans:"B", vi:"Là vận động viên chuyên nghiệp, cô ấy luôn cố gắng <em>đáp ứng</em> kỳ vọng của huấn luyện viên.", ex:"<strong>Live up to</strong> = đáp ứng, sống đúng với (kỳ vọng/tiêu chuẩn). \"live up to her coach's expectations\" = đáp ứng kỳ vọng huấn luyện viên." },
+  { q: "I don't know how she can _____ such a demanding job without complaining.", opts:["A. keep up with","B. get through to","C. put up with","D. look down on"], ans:"C", vi:"Tôi không biết làm sao cô ấy có thể <em>chịu đựng</em> một công việc đòi hỏi như vậy mà không phàn nàn.", ex:"<strong>Put up with</strong> = chịu đựng, cam chịu. Ngữ cảnh \"demanding job\" + \"without complaining\" chỉ rõ đây là sự chịu đựng. Phrasal verb phù hợp nhất." },
+],
+
+phrasal2: [
+  { q: "So many people were absent that we had to call _____ the meeting.", opts:["A. on","B. with","C. off","D. in"], ans:"C", vi:"Nhiều người vắng mặt đến mức chúng tôi phải <em>hủy</em> cuộc họp.", ex:"<strong>Call off</strong> = hủy bỏ (cancel). \"call off the meeting\" = hủy cuộc họp. Đây là phrasal verb cố định: cancel = call off." },
+  { q: "He came _____ some of his old love letters in his wife's drawer.", opts:["A. forward","B. along","C. across","D. up"], ans:"C", vi:"Anh ấy <em>tình cờ tìm thấy</em> một số thư tình cũ trong ngăn kéo của vợ.", ex:"<strong>Come across</strong> = tình cờ gặp/tìm thấy. \"came across some old love letters\" = tình cờ tìm thấy thư tình. Không có chủ ý tìm kiếm." },
+  { q: "I had to stand _____ for the boss while she went _____.", opts:["A. of/round","B. up/over","C. in/away","D. on/ahead"], ans:"B", vi:"Tôi phải <em>đứng lên</em> cho sếp trong khi cô ấy <em>đi qua</em>.", ex:"<strong>Stand up for</strong> = bảo vệ, đứng lên vì. <strong>Go over</strong> = xem xét, đi qua. \"stand up for the boss\" = bảo vệ/đại diện cho sếp." },
+  { q: "Don't worry, the pain should wear _____ fairly soon. You will get _____ your illness.", opts:["A. on/through","B. off/over","C. for/with","D. in/for"], ans:"B", vi:"Đừng lo, cơn đau sẽ sớm <em>qua đi</em>. Bạn sẽ <em>vượt qua</em> được bệnh.", ex:"<strong>Wear off</strong> = dần dần mất đi, qua đi (cơn đau, tác dụng thuốc). <strong>Get over</strong> = phục hồi, vượt qua (bệnh tật, khó khăn)." },
+  { q: "I have to send _____ a tow truck because my car broke _____.", opts:["A. for/down","B. under/of","C. up/into","D. in/off"], ans:"A", vi:"Tôi phải gọi <em>xe kéo</em> vì xe tôi bị <em>hỏng máy</em>.", ex:"<strong>Send for</strong> = gọi/yêu cầu ai đến. <strong>Break down</strong> = hỏng (máy móc, xe cộ). \"my car broke down\" = xe bị hỏng máy." },
+  { q: "I do not remember where I _____ her number down; it is on a little piece of paper somewhere.", opts:["A. got","B. wrote","C. kept","D. sat"], ans:"B", vi:"Tôi không nhớ tôi đã <em>ghi</em> số của cô ấy ở đâu; nó ở trên một mảnh giấy nhỏ nào đó.", ex:"<strong>Write down</strong> = ghi lại, viết xuống. \"wrote her number down\" = ghi số điện thoại xuống. Got down / kept down không có nghĩa này." },
+  { q: "The boy _____ off his jacket and _____ it away.", opts:["A. sent/took","B. hung/handed","C. got/showed","D. took/put"], ans:"D", vi:"Cậu bé <em>cởi</em> áo khoác ra và <em>bỏ</em> nó đi.", ex:"<strong>Take off</strong> = cởi (quần áo). <strong>Put away</strong> = cất đi, để đi chỗ khác. \"took off his jacket and put it away\" = cởi áo và cất đi." },
+  { q: "I managed to _____ to the diet and _____ off sweet foods.", opts:["A. take/eat","B. write/call","C. go/look","D. stick/keep"], ans:"D", vi:"Tôi đã thành công trong việc <em>duy trì</em> chế độ ăn kiêng và <em>tránh</em> thức ăn ngọt.", ex:"<strong>Stick to</strong> = bám theo, kiên trì theo. <strong>Keep off</strong> = tránh xa, không dùng. \"stick to the diet and keep off sweet foods\" = duy trì ăn kiêng và tránh đồ ngọt." },
+  { q: "Whenever I lit a cigarette, my wife said, \"_____ it out! You cannot smoke in the house.\"", opts:["A. put","B. turn","C. light","D. hand"], ans:"B", vi:"Mỗi khi tôi hút thuốc, vợ tôi nói: \"<em>Tắt</em> nó đi! Anh không thể hút thuốc trong nhà.\"", ex:"<strong>Turn out</strong> = tắt (đèn, lửa). Trong ngữ cảnh tắt thuốc đang cháy, \"turn it out\" = dập tắt. Put out cũng có nghĩa này nhưng không có trong lựa chọn." },
+  { q: "My mother often complains, \"You're so messy. I always have to _____ up after you.\"", opts:["A. put","B. go","C. clean","D. keep"], ans:"A", vi:"Mẹ tôi thường phàn nàn: \"Con cẩu thả lắm. Mẹ lúc nào cũng phải <em>dọn dẹp</em> sau con.\"", ex:"<strong>Put up</strong> = trong ngữ cảnh này là dọn dẹp (tidy up after someone). \"put up after you\" = dọn dẹp theo sau bạn. Clean up cũng có nghĩa này nhưng C không cho cụm hoàn chỉnh." },
+  { q: "Let's put off that meeting to next Monday. (underlined: put off)", opts:["A. postpone","B. arrange","C. start","D. decide"], ans:"A", vi:"Hãy <em>hoãn</em> cuộc họp đó đến thứ Hai tới.", ex:"<strong>Put off</strong> = hoãn lại = postpone/delay. Đây là câu tìm từ đồng nghĩa với phrasal verb được gạch chân." },
+  { q: "They turned down my suggestion, which made me upset. (underlined: turned down)", opts:["A. refused","B. agreed","C. accepted","D. supposed"], ans:"A", vi:"Họ đã <em>từ chối</em> đề xuất của tôi, khiến tôi buồn.", ex:"<strong>Turn down</strong> = từ chối = refuse/reject. Câu tìm từ đồng nghĩa. \"turned down my suggestion\" = từ chối đề xuất của tôi." },
+  { q: "I ran into my cousin, Peter, when I was on the way to school yesterday. (underlined: ran into)", opts:["A. phoned","B. met","C. called","D. waved"], ans:"B", vi:"Tôi đã <em>tình cờ gặp</em> em họ Peter khi đang trên đường đến trường hôm qua.", ex:"<strong>Run into</strong> = tình cờ gặp = meet by chance. \"ran into my cousin\" = tình cờ gặp em họ. Đồng nghĩa với come across (khi gặp người)." },
+  { q: "Peter went through the test paper and crossed out two wrong answers. (underlined: went through / crossed out)", opts:["A. handed/chose","B. dropped/discovered","C. finished/wrote","D. read carefully/deleted"], ans:"D", vi:"Peter đã <em>đọc kỹ</em> bài kiểm tra và <em>xóa</em> hai câu sai.", ex:"<strong>Go through</strong> = xem xét kỹ, đọc kỹ. <strong>Cross out</strong> = gạch bỏ, xóa đi. D đúng: read carefully/deleted." },
+  { q: "The party kicks off at 8 o'clock. (underlined: kicks off)", opts:["A. prepares","B. cancels","C. ends","D. starts"], ans:"D", vi:"Bữa tiệc <em>bắt đầu</em> lúc 8 giờ.", ex:"<strong>Kick off</strong> = bắt đầu = start. Nghĩa gốc từ bóng đá (bắt đầu trận đấu), dùng rộng cho các sự kiện. \"the party kicks off\" = tiệc bắt đầu." },
+],
+
+};
+
+// ─── RENDER ────────────────────────────────────────────────────────────────────
+
+function makeBlank(text, answer) {
+  const opts = ["A","B","C","D"];
+  const matched = answer.match(/^([A-D])\./);
+  const letter = matched ? matched[1] : answer.replace(/^([A-D]).*/, '$1');
+  const fullAns = DATA[currentSection]?.find ? '' : '';
+  return text.replace('_____', `<span class="q-blank">${letter}</span>`);
+}
+
+function renderSection(key) {
+  const list = document.getElementById(key + '-list');
+  if (!list || list.dataset.rendered) return;
+  list.dataset.rendered = 'true';
+  const items = DATA[key];
+  if (!items) return;
+
+  items.forEach((item, i) => {
+    const ansLetter = item.ans;
+    const ansText = item.opts.find(o => o.startsWith(ansLetter + '.')) || ansLetter;
+    const ansDisplay = ansText.replace(/^[A-D]\.\s*/, '');
+
+    const optsHTML = item.opts.map(o => {
+      const letter = o[0];
+      const isCorrect = letter === ansLetter;
+      return `<span class="opt ${isCorrect ? 'correct' : ''}">${o}</span>`;
+    }).join('');
+
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.innerHTML = `
+      <div class="q-header" onclick="toggleCard(this)">
+        <div class="q-num">${i+1}</div>
+        <div class="q-content">
+          <div class="q-text">${item.q}</div>
+          <div class="options-row">${optsHTML}</div>
+        </div>
+        <div class="q-toggle">▾</div>
+      </div>
+      <div class="q-body">
+        <div class="answer-label">Đáp án</div>
+        <div class="answer-pill">✓ ${ansLetter}. ${ansDisplay}</div>
+        <div class="translation">${item.vi}</div>
+        <div class="explanation">${item.ex}</div>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function toggleCard(header) {
+  const card = header.closest('.q-card');
+  card.classList.toggle('open');
+}
+
+// ─── TABS ──────────────────────────────────────────────────────────────────────
+
+let currentSection = 'unit3';
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    currentSection = tab;
+    document.getElementById(tab).classList.add('active');
+    renderSection(tab);
+  });
+});
+
+// Initial render
+renderSection('unit3');
+</script>
+</body>
+</html>
